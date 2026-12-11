@@ -1,52 +1,46 @@
-/*Fonts*/
-@import url('https://fonts.googleapis.com/css2?family=Edu+VIC+WA+NT+Hand:wght@400..700&family=Happy+Monkey&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Edu+VIC+WA+NT+Hand:wght@400..700&family=Happy+Monkey&family=Kumar+One+Outline&display=swap');
-.happy-monkey-regular {
-  font-family: "Happy Monkey", system-ui;
-  font-weight: 400;
-  font-style: normal;
-}
+/* GPA Calculator — clean, responsive UI.
+   The subtle geometric SVG background below is retained from the repository's style.css. */
+:root{--ink:#17233b;--muted:#758198;--line:#e7ebf2;--surface:#fff;--canvas:#f7f9fc;--accent:#315efb;--accent-dark:#2348d8;--soft-blue:#edf2ff;--green:#16845b;--soft-green:#eaf7f0;--red:#c34b58;--shadow:0 12px 35px rgba(26,42,75,.07)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:"DM Sans",sans-serif;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%23785f9f' fill-opacity='0.12'%3E%3Cpath d='M0 38.59l2.83-2.83 1.41 1.41L1.41 40H0v-1.41zM0 1.4l2.83 2.83 1.41-1.41L1.41 0H0v1.41zM38.59 40l-2.83-2.83 1.41-1.41L40 38.59V40h-1.41zM40 1.41l-2.83 2.83-1.41-1.41L38.59 0H40v1.41zM20 18.6l2.83-2.83 1.41 1.41L21.41 20l2.83 2.83-1.41 1.41L20 21.41l-2.83 2.83-1.41-1.41L18.59 20l-2.83-2.83 1.41-1.41L20 18.59z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+button,input,select{font:inherit}
+.site-header{height:76px;padding:0 max(4vw,24px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(231,235,242,.85);background:rgba(255,255,255,.88);backdrop-filter:blur(12px);position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:800;text-decoration:none;font-family:Manrope,sans-serif;font-size:18px}.brand-mark{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:var(--accent);color:#fff}.brand-light{font-weight:600;color:#7c879b}
+.header-actions{display:flex;align-items:center;gap:9px}.save-state{font-size:12px;color:#6c7890;margin-right:8px;display:flex;align-items:center;gap:7px}.save-dot{width:7px;height:7px;border-radius:50%;background:#21a477}
+.app-container{max-width:1120px;padding:0 24px}.intro{text-align:center;padding:66px 0 42px}.eyebrow{font-size:10px;letter-spacing:2px;font-weight:800;color:var(--accent);margin-bottom:15px}.intro h1{font:800 clamp(36px,5vw,54px)/1.12 Manrope,sans-serif;letter-spacing:-2px;margin:0}.intro h1 span{color:var(--accent)}.intro-copy{max-width:540px;margin:17px auto 0;color:var(--muted);font-size:15px;line-height:1.7}
+.summary-grid{display:grid;grid-template-columns:1.15fr 1fr .8fr;gap:16px}.summary-card{min-height:160px;padding:23px 25px;border:1px solid var(--line);border-radius:17px;background:rgba(255,255,255,.94);box-shadow:var(--shadow);position:relative;overflow:hidden}.class-card{background:#f7f9ff}.summary-label{font-size:12px;color:#78849a;font-weight:700;margin:0 0 12px}.summary-card h2{font:800 23px Manrope,sans-serif;margin:0 0 8px}.summary-number{font:800 35px Manrope,sans-serif;letter-spacing:-1px}.summary-number small{font:600 13px "DM Sans";color:#9aa4b5;letter-spacing:0}.summary-note{font-size:11px;color:#8993a5;margin:9px 0 0;line-height:1.5}.summary-icon{position:absolute;right:20px;top:17px;color:#a5b6ff;font-size:23px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;margin:55px 0 19px}.section-title{font:800 22px Manrope,sans-serif;margin:0}.section-subtitle{font-size:13px;color:var(--muted);margin:6px 0 0}.btn-primary{background:var(--accent);border-color:var(--accent);font-weight:700}.btn-primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}.add-semester-btn{padding:11px 17px;border-radius:10px;font-size:13px}.add-semester-btn span{font-size:18px;vertical-align:-1px;margin-right:4px}
+/* Semester card: grey card, left-aligned, blue/red GPA circle (design from the mockup) */
+.info-panel{margin:28px 0 35px;padding:20px 22px;border:1px solid #e5eafa;border-radius:14px;background:rgba(248,250,255,.92)}.info-heading{display:flex;align-items:center;gap:9px}.info-heading h3{font:800 14px Manrope;margin:0}.info-symbol{width:20px;height:20px;border-radius:50%;background:#e4eaff;color:var(--accent);font-weight:800;font-size:12px;display:grid;place-items:center}.info-panel p{font-size:11px;color:#748097;line-height:1.7;margin:12px 0}.rule-tags{display:flex;gap:8px;flex-wrap:wrap}.rule-tags span{padding:6px 9px;border:1px solid #e2e8fb;background:#fff;border-radius:7px;font-size:10px;color:#4d5c7b;font-weight:700}.info-panel .disclaimer{font-size:10px;color:#9aa3b1;margin-bottom:0}footer{text-align:center;color:#a1a9b6;font-size:10px;padding:0 0 28px}
+@media(max-width:760px){.site-header{height:65px;padding:0 15px}.brand{font-size:15px}.header-actions{gap:5px}.header-actions .btn{font-size:10px;padding:5px 7px}.save-state{display:none}.app-container{padding:0 15px}.intro{padding:48px 0 30px}.intro h1{letter-spacing:-1.5px}.intro-copy{font-size:13px}.summary-grid{grid-template-columns:1fr 1fr;gap:10px}.class-card{grid-column:1/-1;min-height:135px}.summary-card{padding:17px;min-height:132px}.summary-card h2{font-size:20px}.summary-number{font-size:30px}.toolbar{margin:38px 0 15px;align-items:flex-end}.section-title{font-size:18px}.section-subtitle{font-size:11px;max-width:210px}.add-semester-btn{font-size:11px;padding:9px 10px;white-space:nowrap}.semester-card{padding:17px 13px 13px}.semester-head{gap:8px}.semester-name{font-size:18px}.semester-result strong{font-size:21px}.semester-meta{gap:8px;font-size:10px}.dean-status{font-size:10px;max-width:62%}.info-panel{padding:16px}.rule-tags span{font-size:9px}}
+@media(max-width:390px){.brand-light{display:none}.header-actions .btn{font-size:9px}.summary-grid{grid-template-columns:1fr 1fr}.summary-number{font-size:27px}.toolbar{gap:8px}.section-subtitle{max-width:170px}}
 
-/*Top of html page*/
-body {
-    background-color: #ffffff;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%23785f9f' fill-opacity='0.42'%3E%3Cpath d='M0 38.59l2.83-2.83 1.41 1.41L1.41 40H0v-1.41zM0 1.4l2.83 2.83 1.41-1.41L1.41 0H0v1.41zM38.59 40l-2.83-2.83 1.41-1.41L40 38.59V40h-1.41zM40 1.41l-2.83 2.83-1.41-1.41L38.59 0H40v1.41zM20 18.6l2.83-2.83 1.41 1.41L21.41 20l2.83 2.83-1.41 1.41L20 21.41l-2.83 2.83-1.41-1.41L18.59 20l-2.83-2.83 1.41-1.41L20 18.59z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-}
+:root{--blue:#38b6ff;--grey:#c9d1da;--low:#d92d3a}
+.summary-number.low{color:var(--low)}
+.semester-list{display:grid;gap:90px;justify-items:start;margin-bottom:70px}
+.semester-card{position:relative;width:min(100%,880px);margin:0;background:var(--grey);border-radius:24px;padding:22px 26px 28px;box-shadow:var(--shadow)}
+.semester-head{display:flex;align-items:center;gap:16px;padding-bottom:14px}
+.semester-name{border:0;outline:0;background:transparent;color:#000;font:800 22px Manrope,sans-serif;width:min(240px,100%);padding:2px 0}
+.semester-name:focus{border-bottom:2px solid #000}
+.semester-meta{display:flex;gap:12px;font-size:12px;color:#3f4a60}
+.delete-semester{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px 0 11px;border:1px solid rgba(217,45,58,.45);border-radius:999px;background:rgba(255,255,255,.7);color:#b3202d;font-size:12px;font-weight:700;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.delete-semester:hover,.delete-semester:focus-visible{background:var(--low);border-color:var(--low);color:#fff;outline:none}
+.module-labels{color:#000;font-size:13px;font-weight:800;text-transform:none;letter-spacing:0}
+.semester-card .field{background:#fff;border:1px solid #9aa6b5;color:#17233b}
+.semester-card .field:focus{border-color:#000;box-shadow:none}
+.semester-card .field::placeholder{color:#a3acb9}
+.module-rows:empty:after{color:#4a566d}
+.dean-status{font-size:11px;color:#3f4a60;margin-top:12px;max-width:calc(100% - 130px)}
+.dean-status.eligible{color:var(--green);font-weight:700}
+.dean-status.ineligible{color:#7a4f1f}
+.semester-foot{display:flex;justify-content:flex-start;margin-top:14px}
+.btn-add-module,.btn-add-module:hover,.btn-add-module:focus{background:var(--blue);border:0;border-radius:999px;color:#000;font-weight:800;font-size:13px;padding:9px 22px}
+.btn-add-module:hover{filter:brightness(.94)}
+.gpa-badge{position:absolute;right:-26px;bottom:-52px;width:128px;height:128px;border-radius:50%;background:var(--blue);color:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 italic 28px Manrope,sans-serif;line-height:1.1;box-shadow:0 4px 12px rgba(26,42,75,.2)}
+.gpa-badge small{font:700 12px "DM Sans",sans-serif;font-style:normal}
+.gpa-badge.low{background:var(--low);color:#fff}
+@media(max-width:760px){.semester-list{gap:84px}.semester-card{padding:16px 13px 24px}.gpa-badge{width:100px;height:100px;right:6px;bottom:-44px;font-size:22px}.dean-status{max-width:calc(100% - 100px)}}
 
-.header{
-    margin: 20px 20px;
-}
-
-.title1 {
-    font-family: "Plus Jakarta Sans";
-    font-weight: bolder;
-    text-align: center;
-}
-.title2 {
-    font-family: "Happy Monkey", system-ui;
-    text-align: center;
-    font-weight: bold;
-    font-size: large;
-}
-
-/*Semester*/
-.semester {
-    background-color: #ffffff;
-    margin: 50px 0px 0px 20px;
-    width: 60%;
-    height: auto;
-}
-
-.semtop{
-    display: flex;
-    flex-direction: row;
-    gap: 15px;
-    align-items: left;
-}
-
-.details{
-    display: flex;
-    flex-direction: row;
-    gap: 15px;
-    align-items: left;
-}
+/* Summary cards stay pinned under the header while scrolling */
+.summary-sticky{position:sticky;top:76px;z-index:9;background:#fff;padding:12px 0 16px;box-shadow:0 12px 14px -14px rgba(26,42,75,.35)}
+@media(max-width:760px){.summary-sticky{top:65px;padding:8px 0 10px}.summary-card{min-height:0}.class-card{min-height:0}.summary-note{display:none}}

@@ -1,44 +1,110 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <title>GPA Calculator</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>GPA Calculator | UoM Engineering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!--Top of the html page -->
-    <div class="header">
-        <h1 class="title1"><span style="color: blue;">GPA</span>  Calculator</h1>
-        <p class="title2">Your academic journey, simplified. Calculate your GPA, track semester results, and stay on top of your academic performance with ease.</p>
+  <header class="site-header">
+    <a class="brand" href="#"><span class="brand-mark">G</span><span>GPA<span class="brand-light"> Calculator</span></span></a>
+    <div class="header-actions">
+      <span class="save-state"><span class="save-dot"></span><span id="saveStatus">Saved locally</span></span>
+      <button class="btn btn-outline-secondary btn-sm" id="exportBtn" type="button">Export data</button>
+      <button class="btn btn-outline-danger btn-sm" id="resetBtn" type="button">Reset</button>
+    </div>
+  </header>
+
+  <main class="container app-container">
+    <section class="intro">
+      <p class="eyebrow">UNIVERSITY OF MORATUWA · FACULTY OF ENGINEERING</p>
+      <h1>Your academic journey,<br><span>simplified.</span></h1>
+      <p class="intro-copy">Calculate your GPA, track semester results, and stay on top of your academic performance.</p>
+    </section>
+
+    <div class="summary-sticky">
+    <section class="summary-grid" aria-label="Academic summary">
+      <article class="summary-card class-card">
+        <div class="summary-icon">✦</div>
+        <p class="summary-label">Academic standing</p>
+        <h2 id="classStanding">Not classified yet</h2>
+        <p class="summary-note" id="classNote">Your final class is determined by OGPA at graduation.</p>
+      </article>
+      <article class="summary-card gpa-card">
+        <p class="summary-label">Current GPA (CGPA)</p>
+        <div class="summary-number" id="overallGpa">—<small> / 4.00</small></div>
+        <p class="summary-note">Equal weight for each semester with GPA results</p>
+      </article>
+      <article class="summary-card dean-card">
+        <p class="summary-label">Dean’s List</p>
+        <div class="summary-number" id="deanCount">0</div>
+        <p class="summary-note">Eligible semesters · excluding Semester 6</p>
+      </article>
+    </section>
     </div>
 
-    <!--One semester-->
-    <div class="semester">
-        <div class="semtop">
-            <div class="modulecode">
-                <h4>Module Code</h4>
-            </div>
+    <section class="toolbar">
+      <div>
+        <h2 class="section-title">Semester overview</h2>
+        <p class="section-subtitle">Add your modules and grades to calculate results automatically.</p>
+      </div>
+      <button class="btn btn-primary add-semester-btn" id="addSemesterBtn" type="button"><span>＋</span> Add semester</button>
+    </section>
 
-            <div class="modulecode">
-                <h4>Module Name</h4>
-            </div>
+    <div id="semesterList" class="semester-list"></div>
 
-            <div class="modulecode">
-                <h4>Grade</h4>
-            </div>
+    <section class="info-panel">
+      <div class="info-heading"><span class="info-symbol">i</span><h3>Calculation rules</h3></div>
+      <p>This calculator follows the UoM Faculty of Engineering Performance Criteria for Intake 2025 onwards. SGPA is credit-weighted. CGPA gives uniform weight to each semester. NGPA, Academic Concession (N), and Withdrawn (W) modules are excluded from GPA calculations.</p>
+      <div class="rule-tags"><span>First Class: OGPA ≥ 3.70</span><span>Dean’s List: SGPA ≥ 3.80</span><span>Minimum Dean’s List GPA credits: 12</span></div>
+      <p class="disclaimer">This is a personal tracking tool, not an official university result or eligibility confirmation. Final awards are determined by the University.</p>
+    </section>
 
-            <div class="modulecode">
-                <h4>Credit</h4>
-            </div>
-        </div>
+    <footer>Made for your academic journey · Data stays in this browser</footer>
+  </main>
 
-        <div class="details">
-            <input type="text" placeholder="MA1014" class="form-control-">
-            <input type="text" placeholder="Mathematics " class="form-control">
-        </div>
+  <template id="semesterTemplate">
+    <article class="semester-card">
+      <div class="semester-head">
+        <input class="semester-name" aria-label="Semester name" value="Semester 1">
+        <div class="semester-meta"><span class="module-count">0 modules</span><span class="credit-count">0 GPA credits</span></div>
+        <button class="delete-semester" type="button" title="Delete semester" aria-label="Delete semester">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+          <span>Remove</span>
+        </button>
+      </div>
+      <div class="table-wrap">
+        <div class="module-grid module-labels"><span>Module Code</span><span>Module Name</span><span>Grade</span><span>Credit</span><span>Type</span><span></span></div>
+        <div class="module-rows"></div>
+      </div>
+      <div class="dean-status">Add results to check Dean’s List eligibility.</div>
+      <div class="semester-foot">
+        <button class="btn btn-add-module" type="button">Add Module</button>
+      </div>
+      <div class="gpa-badge" aria-label="Semester GPA"><span class="semester-gpa">—</span><small>/ 4.0</small></div>
+    </article>
+  </template>
+
+  <template id="moduleTemplate">
+    <div class="module-grid module-row">
+      <input class="module-code field" type="text" placeholder="CH1051" aria-label="Module code" maxlength="16">
+      <input class="module-name field" type="text" placeholder="Module name" aria-label="Module name" maxlength="90">
+      <select class="module-grade field" aria-label="Grade">
+        <option value="">Grade</option>
+        <option>A+</option><option>A</option><option>A-</option><option>B+</option><option>B</option><option>B-</option>
+        <option>C+</option><option>C</option><option>C-</option><option>D</option><option>F</option><option>I-we</option><option>I-ca</option><option>N</option><option>W</option>
+      </select>
+      <input class="module-credit field" type="number" min="0" max="30" step="0.5" placeholder="3" aria-label="Credits">
+      <select class="module-type field" aria-label="Module type"><option value="GPA">GPA</option><option value="NGPA">NGPA</option></select>
+      <button class="icon-button delete-module" type="button" title="Delete module" aria-label="Delete module">×</button>
     </div>
+  </template>
+  <script src="script.js"></script>
 </body>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 </html>
